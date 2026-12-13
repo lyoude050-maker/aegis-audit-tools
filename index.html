@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- 👇 等一下取得 Google Search Console 驗證碼後，就貼在這行下面 👇 -->
+  <!-- GOOGLE_VERIFICATION_TAG -->
+
+  <title>神盾智慧整帳工具 × 神盾帳務審計工具｜社區管委會 Excel 財務對帳系統</title>
+  <meta name="description" content="專為台灣社區管委會、物業總幹事與財務秘書打造的 Excel 自動化對帳工具。支援淡水一信與各大網銀明細2秒自動抓住戶代號、管理費費率比對、少繳溢繳紅燈警示與一鍵生成催繳清單。" />
+  <meta name="keywords" content="神盾帳務審計, 神盾智慧整帳, 社區管理費對帳, Excel對帳工具, 淡水一信虛擬帳號, 社區總幹事, 物業管理財務, 管理費催繳單" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #071324;
+      --bg-navy: #0b1d36;
+      --card-bg: #102544;
+      --card-border: rgba(56, 189, 248, 0.22);
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --green-dark: #059669;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* 導覽列 */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 19, 36, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem; color: #fff; text-decoration: none; }
+    .brand-badge { background: linear-gradient(135deg, var(--gold), #f59e0b); color: #071324; font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #fff; font-weight: 700; font-size: 0.9rem;
+      padding: 9px 18px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5); }
+
+    /* 首屏 Hero */
+    .hero {
+      position: relative; padding: 68px 0 56px; text-align: center;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(251, 191, 36, 0.10), transparent 50%),
+        linear-gradient(180deg, #071324 0%, #0b1d36 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-block; background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45); color: var(--gold);
+      font-weight: 700; font-size: 0.88rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.32; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .hero h1 .highlight { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { max-width: 780px; margin: 0 auto 30px; color: var(--text-sub); font-size: 1.06rem; }
+    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #f59e0b); color: #071324;
+      font-weight: 900; font-size: 1rem; padding: 13px 26px; border-radius: 999px;
+      text-decoration: none; box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+      transition: transform 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff; font-weight: 700; font-size: 1rem; padding: 13px 24px; border-radius: 999px;
+      text-decoration: none; transition: background 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* 下載專區 */
+    .download-wrap { padding: 48px 0 20px; background: var(--bg-navy); }
+    .download-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #0f172a; border-radius: 20px; padding: 34px 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35); border: 2px solid #f59e0b; text-align: center;
+    }
+    .dl-tag {
+      display: inline-block; background: #dc2626; color: #fff; font-size: 0.8rem;
+      font-weight: 900; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .download-card h2 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 900; color: #0f172a; margin-bottom: 10px; }
+    .download-card p { max-width: 720px; margin: 0 auto 24px; color: #334155; font-size: 0.98rem; font-weight: 500; }
+    .dl-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-dl-full {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #071324;
+      font-weight: 900; font-size: 1rem; padding: 14px 28px; border-radius: 999px;
+      text-decoration: none; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+    }
+    .btn-dl-full:hover { transform: translateY(-2px); }
+    .btn-dl-single {
+      background: #ffffff; color: #0f172a; border: 2px solid #0f172a;
+      font-weight: 900; font-size: 1rem; padding: 12px 24px; border-radius: 999px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s;
+    }
+    .btn-dl-single:hover { background: #f1f5f9; }
+    .btn-dl-line {
+      background: linear-gradient(135deg, #10b981, #059669); color: #ffffff;
+      font-weight: 900; font-size: 1rem; padding: 14px 26px; border-radius: 999px;
+      text-decoration: none; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+      display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+    }
+    .btn-dl-line:hover { transform: translateY(-2px); }
+
+    /* 通用區塊標題 */
+    section { padding: 68px 0; }
+    .sec-header { text-align: center; margin-bottom: 42px; }
+    .sec-header h2 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 900; margin-bottom: 10px; color: #fff; }
+    .sec-header p { color: var(--text-muted); font-size: 1rem; }
+
+    /* 痛點對比表 */
+    .compare-section { background: var(--bg-navy); }
+    .table-wrap {
+      overflow-x: auto; border-radius: 16px; border: 1px solid var(--card-border);
+      background: var(--card-bg); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 17px 20px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.96rem; }
+    th { background: rgba(7, 19, 36, 0.75); font-weight: 900; font-size: 1.02rem; }
+    th.col-old { color: #fca5a5; width: 36%; }
+    th.col-new { color: #fde047; width: 46%; background: rgba(251, 191, 36, 0.08); }
+    td.item-name { font-weight: 700; color: var(--cyan); width: 18%; }
+    td.col-old { color: #cbd5e1; }
+    td.col-new { color: #fff; font-weight: 500; background: rgba(251, 191, 36, 0.04); }
+    /* 雙引擎功能卡片 */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 18px; padding: 30px 26px; position: relative; transition: transform 0.25s, border-color 0.25s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .card-badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 900;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .badge-free { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-pro { background: rgba(251, 191, 36, 0.18); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); }
+    .feature-card h3 { font-size: 1.38rem; font-weight: 900; margin-bottom: 16px; color: #fff; }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-sub); font-size: 0.96rem; }
+    .check { color: var(--gold); font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+
+    /* 價格方案 */
+    .pricing-section { background: var(--bg-navy); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: stretch; }
+    .price-card {
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 18px; padding: 32px 26px; text-align: center;
+      display: flex; flex-direction: column; justify-content: space-between; position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.12) 0%, var(--card-bg) 100%);
+      box-shadow: 0 12px 36px rgba(251, 191, 36, 0.18);
+    }
+    .ribbon {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold), #f59e0b); color: #071324;
+      font-weight: 900; font-size: 0.8rem; padding: 4px 16px; border-radius: 999px; white-space: nowrap;
+    }
+    .plan-name { font-size: 1.15rem; font-weight: 700; color: var(--cyan); margin-bottom: 10px; }
+    .plan-price { font-size: 2.3rem; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .plan-price span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+    .plan-note { color: var(--text-sub); font-size: 0.94rem; margin: 14px 0 24px; min-height: 48px; }
+    .plan-btn {
+      display: block; width: 100%; padding: 12px; border-radius: 10px;
+      font-weight: 900; text-decoration: none; transition: opacity 0.2s;
+    }
+    .plan-btn.outline { border: 1px solid var(--cyan); color: var(--cyan); }
+    .plan-btn.outline:hover { background: rgba(56, 189, 248, 0.12); }
+    .plan-btn.solid { background: linear-gradient(135deg, var(--gold), #f59e0b); color: #071324; }
+    .plan-btn.solid:hover { opacity: 0.92; }
+
+    /* 底部 CTA 與頁尾 */
+    .cta-box {
+      background: linear-gradient(135deg, #102a4e 0%, #0b1d36 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px; padding: 44px 24px; text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; margin-bottom: 12px; }
+    .cta-box p { color: var(--text-sub); margin-bottom: 24px; font-size: 1.02rem; }
+    .line-id {
+      display: inline-block; background: rgba(16, 185, 129, 0.15);
+      border: 1px dashed #10b981; color: #34d399; font-weight: 900;
+      padding: 6px 16px; border-radius: 8px; margin-bottom: 22px; font-size: 1.05rem;
+    }
+    footer { text-align: center; padding: 28px 20px; color: var(--text-muted); font-size: 0.86rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+    @media (max-width: 640px) {
+      .hero { padding: 48px 0 42px; }
+      .brand { font-size: 0.92rem; }
+      .download-card { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span>🛡️ 神盾帳務審計工具 × 神盾智慧整帳工具</span>
+      <span class="brand-badge">PRO</span>
+    </a>
+    <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="nav-cta">加官方 LINE 諮詢</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">社區管委會 × 物業總幹事 × 財務秘書專屬利器</div>
+    <h1>
+      <span class="highlight">神盾智慧整帳工具（免費提供使用）</span><br />
+      <span class="highlight">神盾帳務審計工具（支援授權開通）</span>
+    </h1>
+    <p class="hero-desc">
+      不用花幾萬元買複雜物業 ERP！直接下載 Excel 專屬工具，2 秒自動從淡水一信與各大網銀明細抓出住戶代號，即時核對管理費、標紅異常金額並生成欠繳催收清單。
+    </p>
+    <div class="hero-btns">
+      <a href="#download-zone" class="btn-primary">⬇️ 前往下載工具</a>
+      <a href="#intro-zone" class="btn-secondary">📖 工具功能介紹</a>
+      <a href="#pricing-zone" class="btn-secondary">查看授權方案</a>
+    </div>
+  </div>
+</section>
+
+<div class="download-wrap" id="download-zone">
+  <div class="container">
+    <div class="download-card">
+      <div class="dl-tag">📥 立即下載使用</div>
+      <h2>神盾智慧整帳工具（免費提供使用）＋ 神盾帳務審計工具（支援授權開通）</h2>
+      <p>
+        「神盾智慧整帳工具」免費提供使用，可隨時整理銀行對帳單；若需啟用「神盾帳務審計工具」即時核對管理費金額與催繳功能，下載開啟後回傳設備碼至官方 LINE（@131xbhul）即可完成授權開通！
+      </p>
+      <div class="dl-btns">
+        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Full_Pack.zip" class="btn-dl-full">📥 下載整套合輯（審計＋整帳）</a>
+        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Smart_Sort.zip" class="btn-dl-single">🆓 單獨下載｜神盾智慧整帳工具</a>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">💬 聯絡官方 LINE 授權開通</a>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="compare-section" id="intro-zone">
+  <div class="container">
+    <div class="sec-header">
+      <h2>為什麼社區財務與總幹事會需要這套工具？</h2>
+      <p>把因管理費帳務不對重複耗時的對帳苦工，交給工具處理</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>對帳作業項目</th>
+            <th class="col-old">❌ 傳統人工核對方式</th>
+            <th class="col-new">✨ 神盾智慧整帳 ＋ 帳務審計工具</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="item-name">網銀明細整理</td>
+            <td class="col-old">人工逐筆找虛擬帳號、對照住戶編號，動輒花幾秒鐘辨識</td>
+            <td class="col-new">匯入網銀檔，2 秒自動抓出住戶代號免耗時尋找，支援依代號、日期或繳費方式一鍵排序</td>
+          </tr>
+          <tr>
+            <td class="item-name">重複繳費與異常</td>
+            <td class="col-old">肉眼核對容易漏看同一戶重複轉帳、少繳差額或溢繳</td>
+            <td class="col-new">重複繳費自動標紅字警示，異常金額瞬間亮紅燈提醒</td>
+          </tr>
+          <tr>
+            <td class="item-name">管理費核對</td>
+            <td class="col-old">逐戶對照應繳金額表，人工心算或肉眼核對是否少繳、多繳</td>
+            <td class="col-new">輸入即自動核對繳費金額，少繳、溢繳即時亮紅燈標示錯誤</td>
+          </tr>
+          <tr>
+            <td class="item-name">多階段調漲管理費</td>
+            <td class="col-old">調漲管理費需刪舊資料重做，且需人工逐戶核對新舊管理費金額</td>
+            <td class="col-new">免刪舊紀錄，右側新增調漲月份即自動多期精準核對金額</td>
+          </tr>
+          <tr>
+            <td class="item-name">欠繳催收明細</td>
+            <td class="col-old">逐戶翻查歷史月份、手動計算欠款總額與編寫催繳通知</td>
+            <td class="col-new">一鍵盲掃全社區，自動生成每戶欠繳月份與專屬催繳文案</td>
+          </tr>
+          <tr>
+            <td class="item-name">導入與使用成本</td>
+            <td class="col-old">專業物業系統年費數萬元，試用還要業務層層審核</td>
+            <td class="col-new">神盾智慧整帳工具免費提供使用，神盾帳務審計工具月租僅 100 元</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="sec-header">
+      <h2>雙引擎完美搭配，從「銀行入帳」到「社區催收」一條龍完成</h2>
+      <p>支援百戶社區至萬戶大型造鎮案，極速運算零延遲</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="card-badge badge-free">工具一｜銀行入帳預處理</span>
+        <h3>🏦 神盾智慧整帳工具（免費提供使用）</h3>
+        <ul class="feature-list">
+          <li><span class="check">✔</span><span><strong>全格式檔案通吃：</strong>支援網銀下載的 .xlsx、.xls、.csv、.txt 明細檔，自動尋找明細分頁匯入。</span></li>
+          <li><span class="check">✔</span><span><strong>內建淡水一信專屬規則（其他銀行可自訂或提供資料擴充）：</strong>目前已內建淡水一信專屬模板；其他銀行暫無預設模板，可先使用「自訂帳號擷取位置」功能，或透過官方 LINE 提供該銀行明細範例（可遮蔽個資）協助新增專屬模板。</span></li>
+          <li><span class="check">✔</span><span><strong>智慧日期與重複戶提醒：</strong>自動過濾指定會計日期區間，同一住戶多筆繳費自動標紅字加粗。</span></li>
+          <li><span class="check">✔</span><span><strong>20號大字體列印版面：</strong>自動排版加框線與頁碼，轉出即可直接列印交接或歸檔。</span></li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <span class="card-badge badge-pro">工具二｜社區帳務核對核心</span>
+        <h3>🛡️ 神盾帳務審計工具（支援授權開通）</h3>
+        <ul class="feature-list">
+          <li><span class="check">✔</span><span><strong>支援多階段管理費調漲比對：</strong>自動連動「管理費調漲紀錄」，不必刪除舊紀錄，只需在右側新增調漲月份，系統即自動依不同月份費率進行多筆金額精準比對，抓出少繳、溢繳與欠繳(漏填)。</span></li>
+          <li><span class="check">✔</span><span><strong>一鍵跳轉異常紅燈：</strong>快速導航定位所有帳務異常儲存格，搭配後悔藥功能不怕誤改。</span></li>
+          <li><span class="check">✔</span><span><strong>自動結算與催繳單產出：</strong>一鍵統計單月與前月入帳合計，並自動生成每戶催繳明細與文案。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing-zone">
+  <div class="container">
+    <div class="sec-header">
+      <h2>神盾帳務審計工具｜支援授權開通方案</h2>
+      <p>神盾智慧整帳工具免費提供使用，神盾帳務審計工具下載開啟後即可申請授權開通，管委會零用金輕鬆核銷</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <div class="plan-name">方案 A｜輕鬆月租</div>
+          <div class="plan-price">NT$ 100 <span>/ 月</span></div>
+          <p class="plan-note">適合想先短期使用、或單月核帳體驗的社區財務</p>
+        </div>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="plan-btn outline">申請授權開通</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="ribbon">🔥 最受管委會歡迎・現省 200 元</div>
+        <div>
+          <div class="plan-name">方案 C｜尊榮年租</div>
+          <div class="plan-price">NT$ 1,000 <span>/ 年</span></div>
+          <p class="plan-note">平均每天不到 3 元！一次開通整年度核帳無憂</p>
+        </div>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="plan-btn solid">立即授權開通年租</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="plan-name">方案 B｜優惠半年</div>
+          <div class="plan-price">NT$ 550 <span>/ 半年</span></div>
+          <p class="plan-note">原價 600 元，現省 50 元！適合半年度財報結算週期</p>
+        </div>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="plan-btn outline">申請授權開通</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-box">
+      <h2>準備好體驗 2 秒完成社區對帳了嗎？</h2>
+      <p>下載開啟「神盾帳務審計工具」後，點擊授權按鈕並將「設備辨識碼」截圖回傳官方 LINE 即可完成授權開通</p>
+      <div class="line-id">官方客服 LINE ID：@131xbhul</div>
+      <div>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">💬 加入官方 LINE（@131xbhul）授權開通／諮詢</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background-color: #071324; padding: 36px 20px; border-top: 1px solid rgba(56, 189, 248, 0.15);">
+  <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.8; margin-bottom: 16px;">
+      神盾帳務審計官方網站｜專為台灣社區管委會、物業管理公司、社區總幹事與財務秘書打造的 Excel 社區財務對帳工具。提供免費「神盾智慧整帳工具」（支援淡水一信與各大銀行帳戶明細轉換、虛擬帳號自動抓住戶代號）與「神盾帳務審計工具」（管理費費率自動比對、漏繳少繳警示、一鍵產出社區催繳單）。
+    </p>
+    <div style="color: #94a3b8; font-size: 0.85rem;">
+      © 2026 神盾帳務審計工具 × 神盾智慧整帳工具 All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
