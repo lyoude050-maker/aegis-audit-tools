@@ -242,6 +242,31 @@
       .brand { font-size: 0.92rem; }
       .download-card { padding: 26px 18px; }
     }
+        /* 版本號與更新日誌樣式 */
+    .dl-meta { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dl-ver-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; padding: 4px 14px; border-radius: 999px; text-decoration: none; }
+    .ver-audit { background: #0f172a; color: #fbbf24; }
+    .ver-sort { background: #1e293b; color: #38bdf8; }
+    .changelog-section { background: var(--bg-dark); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .changelog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; align-items: start; }
+    .changelog-col-title { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); padding: 14px 18px; border-radius: 14px; margin-bottom: 20px; }
+    .changelog-col-title h3 { font-size: 1.15rem; font-weight: 900; color: #fff; }
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: rgba(56, 189, 248, 0.3); }
+    .log-item { position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+    .log-item::before { content: ""; position: absolute; left: -24px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid var(--bg-dark); }
+    .log-item.sort-dot::before { background: var(--cyan); }
+    .log-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .log-ver { font-size: 1.15rem; font-weight: 900; color: #fff; }
+    .log-badge-stable { background: rgba(251, 191, 36, 0.18); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+    .log-badge-preview { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+    .log-date { color: var(--text-muted); font-size: 0.85rem; }
+    .log-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .log-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-sub); font-size: 0.93rem; }
+    .tag-type { display: inline-block; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; flex-shrink: 0; margin-top: 3px; }
+    .tag-new { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .tag-opt { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .tag-note { background: rgba(251, 191, 36, 0.2); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.4); }
   </style>
 </head>
 <body>
@@ -281,7 +306,12 @@
 <div class="download-wrap" id="download-zone">
   <div class="container">
     <div class="download-card">
-      <div class="dl-tag">📥 立即下載使用</div>
+      <div class="dl-meta">
+        <div class="dl-tag" style="margin-bottom:0;">📥 立即下載使用</div>
+        <a href="#changelog-zone" class="dl-ver-pill ver-audit">🛡️ 審計工具：v1.0.0 穩定正式版 ▾</a>
+        <a href="#changelog-zone" class="dl-ver-pill ver-sort">🏦 智慧整帳：v0.1.0 搶先版 ▾</a>
+      </div>
+
       <h2>神盾智慧整帳工具（免費提供使用）＋ 神盾帳務審計工具（支援授權開通）</h2>
       <p>
         「神盾智慧整帳工具」免費提供使用，可隨時整理銀行對帳單；若需啟用「神盾帳務審計工具」即時核對管理費金額與催繳功能，下載開啟後回傳設備碼至官方 LINE（@131xbhul）即可完成授權開通！
@@ -360,7 +390,7 @@
     <div class="features-grid">
       <div class="feature-card">
         <span class="card-badge badge-free">工具一｜銀行入帳明細整理</span>
-        <h3>🏦 神盾智慧整帳工具（免費提供使用）</h3>
+        <h3>🏦 神盾智慧整帳工具 v0.1.0（搶先體驗版・免費使用）</h3>
         <ul class="feature-list">
           <li><span class="check">✔</span><span><strong>全格式檔案通吃：</strong>支援網銀下載的 .xlsx、.xls、.csv、.txt 明細檔，自動尋找明細分頁匯入。</span></li>
           <li><span class="check">✔</span><span><strong>內建淡水一信專屬規則（其他銀行可自訂或提供資料擴充）：</strong>目前已內建淡水一信專屬模板；其他銀行暫無預設模板，可先使用「自訂帳號擷取位置」功能，或透過官方 LINE 提供該銀行明細範例（可遮蔽個資）協助新增專屬模板。</span></li>
@@ -371,7 +401,7 @@
 
       <div class="feature-card">
         <span class="card-badge badge-pro">工具二｜社區帳務核對核心</span>
-        <h3>🛡️ 神盾帳務審計工具（支援授權開通）</h3>
+        <h3>🛡️ 神盾帳務審計工具 v1.0.0（穩定正式版）</h3>
         <ul class="feature-list">
           <li><span class="check">✔</span><span><strong>單鍵開啟全表與隨輸雙重核對：</strong>點擊啟動按鈕即先全面掃描既有帳目，後續手動補登現金或修改金額仍持續即時比對，有錯當場亮紅燈提醒。</span></li>
           <li><span class="check">✔</span><span><strong>支援多階段管理費調漲核對：</strong>自動連動「管理費調漲紀錄」，不必刪除舊金額，只需在右側新增調漲月份及新金額，系統即自動依不同月份金額進行多筆金額精準核對，抓出少繳、溢繳與欠繳(漏填)。</span></li>
@@ -436,6 +466,65 @@
           <p class="plan-note">原價 600 元，現省 50 元！適合半年度財報結算週期</p>
         </div>
         <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="plan-btn outline">申請授權開通</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="changelog-section" id="changelog-zone">
+  <div class="container">
+    <div class="sec-header">
+      <h2>📋 雙工具版本更新日誌</h2>
+      <p>各自獨立維護與迭代更新，透明公開目前功能狀態與後續開發規劃</p>
+    </div>
+
+    <div class="changelog-grid">
+      <!-- 左欄：神盾帳務審計工具 -->
+      <div>
+        <div class="changelog-col-title">
+          <h3>🛡️ 神盾帳務審計工具</h3>
+          <span class="log-badge-stable">目前版本：v1.0.0</span>
+        </div>
+        <div class="timeline">
+          <div class="log-item">
+            <div class="log-header">
+              <div class="log-ver-group">
+                <span class="log-ver">v1.0.0 穩定正式版</span>
+                <span class="log-badge-stable">✨ 正式發布</span>
+              </div>
+              <span class="log-date">2026-12-15</span>
+            </div>
+            <ul class="log-list">
+              <li><span class="tag-type tag-new">核心功能</span><span><strong>單鍵全表與隨輸雙重核對：</strong>點擊即掃描全表帳目，後續手動補登或修改仍持續即時比對，錯誤當場亮紅燈。</span></li>
+              <li><span class="tag-type tag-new">核心功能</span><span><strong>多階段管理費調漲核對：</strong>保留歷年舊金額，右側新增調漲年月即可自動依各期金額精準比對。</span></li>
+              <li><span class="tag-type tag-new">核心功能</span><span><strong>同戶號多列獨立核對：</strong>支援房屋加多車位重複戶號依序比對，不限筆數且互不干擾。</span></li>
+              <li><span class="tag-type tag-opt">安全防呆</span><span><strong>一鍵跳轉紅燈與 300 步後悔藥：</strong>快速定位異常儲存格，支援多步復原不怕誤改，並自動產出欠繳催收明細。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右欄：神盾智慧整帳工具 -->
+      <div>
+        <div class="changelog-col-title">
+          <h3>🏦 神盾智慧整帳工具</h3>
+          <span class="log-badge-preview">目前版本：v0.1.0</span>
+        </div>
+        <div class="timeline">
+          <div class="log-item sort-dot">
+            <div class="log-header">
+              <div class="log-ver-group">
+                <span class="log-ver">v0.1.0 搶先體驗版</span>
+                <span class="log-badge-preview">🚧 模板擴充中</span>
+              </div>
+              <span class="log-date">2026-12-15</span>
+            </div>
+            <ul class="log-list">
+              <li><span class="tag-type tag-new">已支援</span><span><strong>內建「淡水一信」專屬解析模板：</strong>匯入網銀明細 2 秒自動抓出虛擬帳號住戶代號，支援一鍵排序與重複繳費紅字提醒。</span></li>
+              <li><span class="tag-type tag-note">目前限制</span><span><strong>其他銀行預設模板尚待擴充：</strong>目前缺乏其他銀行內建模板，其他銀行用戶可先使用「自訂帳號擷取位置」功能手動設定。</span></li>
+              <li><span class="tag-type tag-opt">後續規劃</span><span><strong>徵集各大銀行明細格式：</strong>歡迎透過官方 LINE（@131xbhul）提供他行明細範例（可遮蔽個資），將陸續納入後續版本專屬模板。</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
