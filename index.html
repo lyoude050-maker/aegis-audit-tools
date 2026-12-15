@@ -508,6 +508,13 @@
           </ol>
         </div>
       </details>
+
+      <!-- 👇 一鍵分享官網按鈕 👇 -->
+      <div style="margin-top: 14px;">
+        <button type="button" onclick="shareWebsite(this)" style="background: #0f172a; color: #fbbf24; border: 1px solid #fbbf24; padding: 8px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+          📤 分享此工具網頁給其他社區／財務人員
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -858,6 +865,32 @@
     });
   }
 document.getElementById("currentYear").textContent = new Date().getFullYear();
+  function shareWebsite(btn) {
+    const shareTitle = "神盾帳務審計工具 × 智慧整帳｜社區管委會 Excel 極速對帳系統";
+    const shareText = "推薦這套專為社區管委會設計的 Excel 對帳工具！2 秒自動抓出虛擬帳號住戶代號，管理費少繳、溢繳當場亮紅燈抓錯，還有免費版可用：";
+    const shareUrl = window.location.href.split('#')[0];
+
+    // 手機瀏覽器優先喚起原生分享選單（可直接選 LINE 群組）
+    if (navigator.share) {
+      navigator.share({
+        title: shareTitle,
+        text: shareText,
+        url: shareUrl
+      }).catch(function() {});
+    } else {
+      // 電腦瀏覽器自動複製推薦文案與網址
+      const copyContent = shareText + "\n" + shareUrl;
+      navigator.clipboard.writeText(copyContent).then(function() {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = "✅ 已複製推薦文案與網址，快去 LINE 貼上分享吧！";
+        setTimeout(function() {
+          btn.innerHTML = originalHtml;
+        }, 2800);
+      }).catch(function() {
+        prompt("請按 Ctrl + C 複製網址分享：", shareUrl);
+      });
+    }
+  }
 </script>
 
 </body>
