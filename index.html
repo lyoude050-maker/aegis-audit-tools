@@ -15,6 +15,7 @@
   <!-- 👇 等一下取得 Google Search Console 驗證碼後，就貼在這行下面 👇 -->
   <!-- GOOGLE_VERIFICATION_TAG -->
   <meta name="google-site-verification" content="9zoH3JLLE-lFYTLeHe90cvNYg60XWK1C0DOiNyuoJlU" />
+  <link rel="canonical" href="https://lyoude050-maker.github.io/aegis-audit-tools/" />
 
   <title>神盾帳務審計官方網站｜神盾智慧整帳工具 × 社區管委會 Excel 財務對帳系統</title>
   <link rel="icon" type="image/png" href="logo.png" />
@@ -36,9 +37,9 @@
   <meta property="og:description" content="不用花幾萬元買複雜物業 ERP！2 秒自動抓出虛擬帳號住戶代號，單鍵開啟管理費即時核對、異常亮紅燈與一鍵產出欠繳催收單。" />
   <meta property="og:url" content="https://lyoude050-maker.github.io/aegis-audit-tools/" />
   <meta property="og:image" content="https://lyoude050-maker.github.io/aegis-audit-tools/og-banner.jpg" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #071324;
@@ -788,7 +789,9 @@
     <div class="cta-box">
       <h2>準備好體驗 2 秒完成社區對帳了嗎？</h2>
       <p>下載開啟「神盾帳務審計工具」後，點擊授權按鈕並將「設備辨識碼」截圖回傳官方 LINE 即可完成授權開通</p>
-      <div class="line-id">官方客服 LINE ID：@131xbhul</div>
+      <div class="line-id" onclick="copyLineId(this)" title="點擊一鍵複製 LINE ID" style="cursor: pointer; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+        官方客服 LINE ID：@131xbhul <span style="font-size: 0.85rem; opacity: 0.9;">📋 點擊複製</span>
+      </div>
       <div>
         <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">💬 加入官方 LINE（@131xbhul）授權開通／諮詢</a>
       </div>
@@ -805,7 +808,8 @@
       </span>
     </p>
     <div style="color: #94a3b8; font-size: 0.85rem;">
-      © 2026 神盾帳務審計工具 × 神盾智慧整帳工具 All Rights Reserved.
+  © <span id="currentYear">2026</span> 神盾帳務審計工具 × 神盾智慧整帳工具 All Rights Reserved.
+
     </div>
   </div>
 </footer>
@@ -842,6 +846,18 @@
   backToTopBtn.addEventListener("click", function() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  function copyLineId(el) {
+    navigator.clipboard.writeText("@131xbhul").then(function() {
+      const originalHtml = el.innerHTML;
+      el.innerHTML = "✅ 已複製 LINE ID：@131xbhul（快去 LINE 貼上搜尋吧！）";
+      setTimeout(function() {
+        el.innerHTML = originalHtml;
+      }, 2500);
+    }).catch(function() {
+      prompt("請按 Ctrl + C 複製官方 LINE ID：", "@131xbhul");
+    });
+  }
+document.getElementById("currentYear").textContent = new Date().getFullYear();
 </script>
 
 </body>
