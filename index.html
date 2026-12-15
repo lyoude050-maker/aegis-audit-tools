@@ -27,7 +27,7 @@
     "url" : "https://lyoude050-maker.github.io/aegis-audit-tools/"
   }
   </script>
-  <meta name="description" content="專為台灣社區管委會、物業總幹事與財務秘書打造的 Excel 自動化對帳工具。支援淡水一信與各大網銀明細2秒自動抓住戶代號、管理費金額智能與隨輸即時核對、少繳溢繳紅燈警示與一鍵生成催繳清單。" />
+  <meta name="description" content="專為台灣社區管委會、物業總幹事與財務秘書打造的 Excel 自動化對帳工具。支援淡水一信及自訂網銀明細格式、管理費金額智能與隨輸即時核對、少繳溢繳紅燈警示與一鍵生成催繳清單。" />
   <meta name="keywords" content="神盾帳務審計, 神盾智慧整帳, 社區管理費對帳, Excel對帳工具, 淡水一信虛擬帳號, 社區總幹事, 物業管理財務, 管理費催繳單" />
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
@@ -403,6 +403,10 @@
       <div style="margin-top: 10px;">
         <a href="#changelog-zone" class="dl-log-link">📋 查看更新日誌 ▾</a>
       </div>
+      <!-- 👇 系統需求提醒 👇 -->
+      <div style="margin-top: 12px; display: inline-block; background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.25); color: #991b1b; padding: 6px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700;">
+        ⚠️ 系統需求：僅支援 Windows 電腦版 Microsoft Excel 2007 以上版本（不支援 Mac、手機版、WPS 或網頁版試算表）。
+      </div>
     </div>
   </div>
 </div>
@@ -475,7 +479,7 @@
         <h3>🏦 神盾智慧整帳工具 v0.1.0（搶先體驗版・免費使用）</h3>
         <ul class="feature-list">
           <li><span class="check">✔</span><span><strong>全格式檔案通吃：</strong>支援網銀下載的 .xlsx、.xls、.csv、.txt 明細檔，自動尋找明細分頁匯入。</span></li>
-          <li><span class="check">✔</span><span><strong>內建淡水一信專屬規則（其他銀行可自訂或提供資料擴充）：</strong>目前已內建淡水一信專屬模板；其他銀行暫無預設模板，可先使用「自行輸入位置」功能，或透過官方 LINE 提供該銀行明細範例（可遮蔽個資）協助新增專屬模板。</span></li>
+          <li><span class="check">✔</span><span><strong>內建淡水一信專屬規則（其他銀行可自訂或提供資料擴充）：</strong>目前已內建淡水一信專屬模板；其他銀行暫無預設模板，可先使用「自行輸入位置」功能，或透過官方 LINE 提供該銀行明細範例（請務必先遮蔽或刪除戶名、完整帳號等個資，僅供格式解析測試並於測試後刪除）協助新增專屬模板。</span></li>
           <li><span class="check">✔</span><span><strong>智慧日期與重複戶提醒：</strong>自動過濾指定會計日期區間，同一住戶多筆繳費自動標紅字加粗。</span></li>
           <li><span class="check">✔</span><span><strong>20號大字體列印版面：</strong>自動排版加框線與頁碼，轉出即可直接列印交接或歸檔。</span></li>
         </ul>
@@ -613,7 +617,7 @@
               <ul class="log-list">
                 <li><span class="tag-type tag-new">已支援</span><span><strong>內建「淡水一信」專屬解析模板：</strong>匯入網銀明細 2 秒自動抓出虛擬帳號住戶代號，支援一鍵排序與重複繳費紅字提醒。</span></li>
                 <li><span class="tag-type tag-note">目前限制</span><span><strong>其他銀行預設模板尚待擴充：</strong>目前缺乏其他銀行內建模板，其他銀行用戶可先使用「自行輸入位置」功能手動設定。</span></li>
-                <li><span class="tag-type tag-opt">後續規劃</span><span><strong>徵集各大銀行明細範例：</strong>歡迎透過官方 LINE（@131xbhul）提供他行明細範例（可遮蔽個資），將陸續納入後續版本專屬模板。</span></li>
+                <li><span class="tag-type tag-opt">後續規劃</span><span><strong>徵集各大銀行明細範例：</strong>歡迎透過官方 LINE（@131xbhul）提供他行明細範例（請務必先遮蔽或刪除戶名、完整帳號等個資，僅供格式解析測試並於測試後刪除），將陸續納入後續版本專屬模板。</span></li>
               </ul>
             </div>
           </details>
@@ -639,7 +643,10 @@
 <footer style="background-color: #071324; padding: 36px 20px; border-top: 1px solid rgba(56, 189, 248, 0.15);">
   <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
     <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.8; margin-bottom: 16px;">
-      神盾帳務審計官方網站｜專為台灣社區管委會、物業管理公司、社區總幹事與財務秘書打造的 Excel 社區財務對帳工具。提供免費「神盾智慧整帳工具」（支援淡水一信與各大銀行帳戶明細轉換、虛擬帳號自動抓住戶代號）與「神盾帳務審計工具」（管理費金額智能與隨輸即時核對、漏繳少繳警示、一鍵產出社區催繳單）。
+      神盾帳務審計官方網站｜專為台灣社區管委會、物業管理公司、社區總幹事與財務秘書打造的 Excel 社區財務對帳輔助工具。提供免費「神盾智慧整帳工具 v0.1.0」（支援淡水一信帳戶明細轉換、虛擬帳號自動抓住戶代號）與「神盾帳務審計工具 v1.0.0」（管理費金額智能與隨輸即時核對、漏繳少繳警示、一鍵產出社區催繳單）。<br>
+      <span style="color: #94a3b8; font-size: 0.84rem; display: inline-block; margin-top: 8px;">
+        ※ 授權與使用須知：本工具為獨立開發之輔助軟體，與上述金融機構無官方合作或從屬關係。建議先下載確認環境相容後再申請授權；授權碼屬數位內容服務，一經開通綁定設備即不適用七日鑑賞期退費（更換電腦請洽官方 LINE 協助轉移）。為符合社區財務內控原則，系統產出之報表與催繳明細，仍建議由財務人員依正式銀行存摺進行最終覆核確認。
+      </span>
     </p>
     <div style="color: #94a3b8; font-size: 0.85rem;">
       © 2026 神盾帳務審計工具 × 神盾智慧整帳工具 All Rights Reserved.
