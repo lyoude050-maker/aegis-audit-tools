@@ -310,6 +310,40 @@
       font-weight: 800;
       color: #334155;
     }
+    .dl-ver-pill { transition: transform 0.2s, opacity 0.2s; }
+    .dl-ver-pill:hover { transform: translateY(-2px); opacity: 0.92; }
+    .dl-log-link { font-size: 0.88rem; font-weight: 800; color: #b45309; text-decoration: underline; text-underline-offset: 4px; margin-left: 4px; transition: color 0.2s; }
+    .dl-log-link:hover { color: #78350f; }
+    /* 手機版對比表格自動轉為垂直對比卡片（免左右滑動、免切換） */
+    @media (max-width: 768px) {
+      .table-wrap { background: transparent; border: none; box-shadow: none; overflow: visible; }
+      table, tbody, tr, td { display: block; width: 100%; min-width: 0 !important; }
+      thead { display: none; }
+      tr {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        margin-bottom: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      }
+      td { width: 100% !important; padding: 12px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.92rem; }
+      td:last-child { border-bottom: none; }
+      td.item-name {
+        background: rgba(7, 19, 36, 0.85);
+        font-size: 1rem;
+        color: var(--cyan);
+        padding: 10px 15px;
+      }
+      td.col-old::before {
+        content: "❌ 傳統人工核對方式";
+        display: block; font-size: 0.78rem; font-weight: 900; color: #fca5a5; margin-bottom: 3px;
+      }
+      td.col-new::before {
+        content: "✨ 神盾智慧整帳 ＋ 帳務審計工具";
+        display: block; font-size: 0.8rem; font-weight: 900; color: #fde047; margin-bottom: 3px;
+      }
+    }
 
   </style>
 </head>
@@ -364,9 +398,12 @@
         <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">💬 聯絡官方 LINE 授權開通</a>
       </div>
       <div class="dl-version-bar">
-        <span class="dl-version-label">📋 目前版本說明：</span>
-        <a href="#changelog-zone" class="dl-ver-pill ver-audit">🛡️ 審計工具：v1.0.0 穩定正式版（查看日誌 ▾）</a>
-        <a href="#changelog-zone" class="dl-ver-pill ver-sort">🏦 智慧整帳：v0.1.0 搶先版（查看日誌 ▾）</a>
+        <span class="dl-version-label">🏷️ 最新版本：</span>
+        <a href="#changelog-zone" class="dl-ver-pill ver-audit">🛡️ 審計工具 v1.0.0 正式版</a>
+        <a href="#changelog-zone" class="dl-ver-pill ver-sort">🏦 智慧整帳 v0.1.0 搶先版</a>
+      </div>
+      <div style="margin-top: 10px;">
+        <a href="#changelog-zone" class="dl-log-link">📋 查看更新日誌 ▾</a>
       </div>
     </div>
   </div>
