@@ -243,6 +243,7 @@
       .download-card { padding: 26px 18px; }
     }
         /* 版本號與更新日誌樣式 */
+    /* 版本號與更新日誌樣式（支援保留大卡片外觀的折疊展開） */
     .dl-meta { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .dl-ver-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; padding: 4px 14px; border-radius: 999px; text-decoration: none; }
     .ver-audit { background: #0f172a; color: #fbbf24; }
@@ -253,20 +254,48 @@
     .changelog-col-title h3 { font-size: 1.15rem; font-weight: 900; color: #fff; }
     .timeline { position: relative; padding-left: 24px; }
     .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: rgba(56, 189, 248, 0.3); }
-    .log-item { position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
-    .log-item::before { content: ""; position: absolute; left: -24px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid var(--bg-dark); }
+    
+    /* 卡片本體 */
+    .log-item { position: relative; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; margin-bottom: 16px; transition: border-color 0.2s; }
+    .log-item:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .log-item::before { content: ""; position: absolute; left: -24px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid var(--bg-dark); }
     .log-item.sort-dot::before { background: var(--cyan); }
-    .log-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+    /* 可點擊的標題列（平時只顯示這排） */
+    .log-header {
+      list-style: none; cursor: pointer; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      user-select: none;
+    }
+    .log-header::-webkit-details-marker { display: none; }
+    .log-ver-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .log-ver { font-size: 1.15rem; font-weight: 900; color: #fff; }
     .log-badge-stable { background: rgba(251, 191, 36, 0.18); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.45); font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
     .log-badge-preview { background: rgba(56, 189, 248, 0.18); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.45); font-size: 0.74rem; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+    
+    /* 右側日期與箭頭 */
+    .log-right { display: flex; align-items: center; gap: 10px; }
     .log-date { color: var(--text-muted); font-size: 0.85rem; }
+    .log-arrow { color: var(--cyan); font-size: 0.8rem; transition: transform 0.25s ease; display: inline-block; }
+    .log-item[open] .log-arrow { transform: rotate(180deg); color: var(--gold); }
+
+    /* 展開後滑出的內容區 */
+    .log-content {
+      padding: 16px 22px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      animation: slideDown 0.25s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .log-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .log-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--text-sub); font-size: 0.93rem; }
     .tag-type { display: inline-block; font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; flex-shrink: 0; margin-top: 3px; }
     .tag-new { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
     .tag-opt { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
     .tag-note { background: rgba(251, 191, 36, 0.2); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.4); }
+
   </style>
 </head>
 <body>
@@ -470,11 +499,12 @@
     </div>
   </div>
 </section>
+  
 <section class="changelog-section" id="changelog-zone">
   <div class="container">
     <div class="sec-header">
       <h2>📋 雙工具版本更新日誌</h2>
-      <p>各自獨立維護與迭代更新，透明公開目前功能狀態與後續開發規劃</p>
+      <p>點擊任一版本卡片即可展開或收合詳細更新內容</p>
     </div>
 
     <div class="changelog-grid">
@@ -485,21 +515,26 @@
           <span class="log-badge-stable">目前版本：v1.0.0</span>
         </div>
         <div class="timeline">
-          <div class="log-item">
-            <div class="log-header">
+          <details class="log-item">
+            <summary class="log-header">
               <div class="log-ver-group">
                 <span class="log-ver">v1.0.0 穩定正式版</span>
                 <span class="log-badge-stable">✨ 正式發布</span>
               </div>
-              <span class="log-date">2026-12-15</span>
+              <div class="log-right">
+                <span class="log-date">2026-12-15</span>
+                <span class="log-arrow">▼</span>
+              </div>
+            </summary>
+            <div class="log-content">
+              <ul class="log-list">
+                <li><span class="tag-type tag-new">核心功能</span><span><strong>單鍵全表與隨輸雙重核對：</strong>點擊即掃描全表帳目，後續手動補登或修改仍持續即時比對，錯誤當場亮紅燈。</span></li>
+                <li><span class="tag-type tag-new">核心功能</span><span><strong>多階段管理費調漲核對：</strong>保留歷年舊金額，右側新增調漲年月即可自動依各期金額精準比對。</span></li>
+                <li><span class="tag-type tag-new">核心功能</span><span><strong>同戶號多列獨立核對：</strong>支援房屋加多車位重複戶號依序比對，不限筆數且互不干擾。</span></li>
+                <li><span class="tag-type tag-opt">安全防呆</span><span><strong>一鍵跳轉紅燈與 300 步後悔藥：</strong>快速定位異常儲存格，支援多步復原不怕誤改，並自動產出欠繳催收明細。</span></li>
+              </ul>
             </div>
-            <ul class="log-list">
-              <li><span class="tag-type tag-new">核心功能</span><span><strong>單鍵全表與隨輸雙重核對：</strong>點擊即掃描全表帳目，後續手動補登或修改仍持續即時比對，錯誤當場亮紅燈。</span></li>
-              <li><span class="tag-type tag-new">核心功能</span><span><strong>多階段管理費調漲核對：</strong>保留歷年舊金額，右側新增調漲年月即可自動依各期金額精準比對。</span></li>
-              <li><span class="tag-type tag-new">核心功能</span><span><strong>同戶號多列獨立核對：</strong>支援房屋加多車位重複戶號依序比對，不限筆數且互不干擾。</span></li>
-              <li><span class="tag-type tag-opt">安全防呆</span><span><strong>一鍵跳轉紅燈與 300 步後悔藥：</strong>快速定位異常儲存格，支援多步復原不怕誤改，並自動產出欠繳催收明細。</span></li>
-            </ul>
-          </div>
+          </details>
         </div>
       </div>
 
@@ -510,20 +545,25 @@
           <span class="log-badge-preview">目前版本：v0.1.0</span>
         </div>
         <div class="timeline">
-          <div class="log-item sort-dot">
-            <div class="log-header">
+          <details class="log-item sort-dot">
+            <summary class="log-header">
               <div class="log-ver-group">
                 <span class="log-ver">v0.1.0 搶先體驗版</span>
                 <span class="log-badge-preview">🚧 模板擴充中</span>
               </div>
-              <span class="log-date">2026-12-15</span>
+              <div class="log-right">
+                <span class="log-date">2026-12-15</span>
+                <span class="log-arrow">▼</span>
+              </div>
+            </summary>
+            <div class="log-content">
+              <ul class="log-list">
+                <li><span class="tag-type tag-new">已支援</span><span><strong>內建「淡水一信」專屬解析模板：</strong>匯入網銀明細 2 秒自動抓出虛擬帳號住戶代號，支援一鍵排序與重複繳費紅字提醒。</span></li>
+                <li><span class="tag-type tag-note">目前限制</span><span><strong>其他銀行預設模板尚待擴充：</strong>目前缺乏其他銀行內建模板，其他銀行用戶可先使用「自訂帳號擷取位置」功能手動設定。</span></li>
+                <li><span class="tag-type tag-opt">後續規劃</span><span><strong>徵集各大銀行明細範例：</strong>歡迎透過官方 LINE（@131xbhul）提供他行明細範例（可遮蔽個資），將陸續納入後續版本專屬模板。</span></li>
+              </ul>
             </div>
-            <ul class="log-list">
-              <li><span class="tag-type tag-new">已支援</span><span><strong>內建「淡水一信」專屬解析模板：</strong>匯入網銀明細 2 秒自動抓出虛擬帳號住戶代號，支援一鍵排序與重複繳費紅字提醒。</span></li>
-              <li><span class="tag-type tag-note">目前限制</span><span><strong>其他銀行預設模板尚待擴充：</strong>目前缺乏其他銀行內建模板，其他銀行用戶可先使用「自訂帳號擷取位置」功能手動設定。</span></li>
-              <li><span class="tag-type tag-opt">後續規劃</span><span><strong>徵集各大銀行明細格式：</strong>歡迎透過官方 LINE（@131xbhul）提供他行明細範例（可遮蔽個資），將陸續納入後續版本專屬模板。</span></li>
-            </ul>
-          </div>
+          </details>
         </div>
       </div>
     </div>
