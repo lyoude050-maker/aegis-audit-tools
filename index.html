@@ -110,7 +110,28 @@
     .hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.32; margin-bottom: 20px; letter-spacing: -0.02em; }
     .hero h1 .highlight { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero-desc { max-width: 780px; margin: 0 auto 30px; color: var(--text-sub); font-size: 1.06rem; }
-    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .hero-btns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero-btns a {
+      justify-content: center;
+      width: 100%;
+    }
+    @media (max-width: 640px) {
+      .hero-btns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .hero-btns a {
+        padding: 12px 12px;
+        font-size: 0.92rem;
+      }
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), #f59e0b); color: #071324;
       font-weight: 900; font-size: 1rem; padding: 13px 26px; border-radius: 999px;
@@ -755,7 +776,7 @@
           <span class="faq-arrow">▼</span>
         </summary>
         <div class="faq-answer">
-          可以！「神盾帳務審計工具（管理費核對核心）」不限任何銀行皆可獨立使用；至於免費的「神盾智慧整帳工具（v0.1.0）」，目前雖僅內建淡水一信預設模板，但您仍可使用內建的「自訂帳號擷取位置」功能設定其他銀行規則，或提供去個資的明細範例給我們協助擴充。
+          可以！「神盾帳務審計工具（管理費核對核心）」不限任何銀行皆可獨立使用；至於免費的「神盾智慧整帳工具（v0.1.0）」，目前雖僅內建淡水一信預設模板，但您仍可使用內建的「自行輸入位置」功能設定其他銀行規則，或提供去個資的明細範例給我們協助擴充。
         </div>
       </details>
     </div>
