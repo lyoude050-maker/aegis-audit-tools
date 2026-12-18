@@ -527,6 +527,85 @@
       }
     }
 
+    /* 右下角折疊式導覽目錄（取代原本的回到最上方按鈕） */
+    .floating-toc-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 998;
+      display: none; /* 預設在最頂端隱藏，往下滑動才出現 */
+    }
+    .floating-toc-wrap.show {
+      display: block;
+    }
+    .floating-toc-btn {
+      background: rgba(15, 23, 42, 0.95);
+      color: #38bdf8;
+      border: 1.5px solid #38bdf8;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .floating-toc-btn:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
+    .floating-toc-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      bottom: 50px;
+      background: #0f172a;
+      border: 1.5px solid #38bdf8;
+      border-radius: 14px;
+      padding: 8px;
+      min-width: 165px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .floating-toc-menu.open {
+      display: flex;
+      animation: modalFadeIn 0.18s ease-out;
+    }
+    .floating-toc-menu a,
+    .floating-toc-menu button {
+      background: transparent;
+      border: none;
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .floating-toc-menu a:hover,
+    .floating-toc-menu button:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
+    }
+    .floating-toc-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 4px 0;
+    }
+    @media (max-width: 640px) {
+      .floating-toc-wrap { right: 14px; bottom: 20px; }
+      .floating-toc-btn { padding: 9px 14px; font-size: 0.84rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -924,38 +1003,53 @@
   </div>
 </footer>
 
-<!-- 懸浮回到最上方按鈕 -->
-<button id="backToTopBtn" title="回到最上方" style="
-  display: none;
-  position: fixed;
-  bottom: 28px;
-  right: 24px;
-  z-index: 999;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #0f172a;
-  color: #fbbf24;
-  border: 2px solid #fbbf24;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s, background 0.2s;
-">▲</button>
+<!-- 右下角折疊式快速目錄（取代原本的回到最上方按鈕） -->
+<div id="floatingTocWrap" class="floating-toc-wrap">
+  <div id="floatingTocMenu" class="floating-toc-menu">
+    <a href="#download-zone" onclick="toggleTocMenu(false)">⬇️ 免費下載區</a>
+    <a href="#video-zone" onclick="toggleTocMenu(false)">🎬 操作示範影片</a>
+    <a href="#pricing-zone" onclick="toggleTocMenu(false)">💎 查看授權方案</a>
+    <a href="#faq-zone" onclick="toggleTocMenu(false)">❓ 常見問題 FAQ</a>
+    <div class="floating-toc-divider"></div>
+    <button type="button" onclick="scrollToTopAndClose()" style="color: #fbbf24;">▲ 回到最上方</button>
+  </div>
+  <button type="button" class="floating-toc-btn" onclick="toggleTocMenu()" title="開啟頁面快速目錄">
+    🧭 目錄
+  </button>
+</div>
 
 <script>
-  const backToTopBtn = document.getElementById("backToTopBtn");
-  window.addEventListener("scroll", function() {
-    if (window.scrollY > 300) {
-      backToTopBtn.style.display = "block";
+  function toggleTocMenu(forceState) {
+    const menu = document.getElementById("floatingTocMenu");
+    if (typeof forceState === "boolean") {
+      menu.classList.toggle("open", forceState);
     } else {
-      backToTopBtn.style.display = "none";
+      menu.classList.toggle("open");
+    }
+  }
+
+  function scrollToTopAndClose() {
+    toggleTocMenu(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.addEventListener("scroll", function() {
+    const tocWrap = document.getElementById("floatingTocWrap");
+    if (window.scrollY > 300) {
+      tocWrap.classList.add("show");
+    } else {
+      tocWrap.classList.remove("show");
+      toggleTocMenu(false);
     }
   });
-  backToTopBtn.addEventListener("click", function() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  document.addEventListener("click", function(e) {
+    const tocWrap = document.getElementById("floatingTocWrap");
+    if (tocWrap && !tocWrap.contains(e.target)) {
+      toggleTocMenu(false);
+    }
   });
+
   function copyLineId(el) {
     navigator.clipboard.writeText("@131xbhul").then(function() {
       const originalHtml = el.innerHTML;
