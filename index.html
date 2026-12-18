@@ -1036,38 +1036,42 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
     btn.innerHTML = "⏳ 正在傳送中，請稍候...";
 
     const formData = new FormData(form);
-    formData.append("_subject", "【神盾官網新留言】有社區或用戶來信詢問！");
-    formData.append("_captcha", "false");
-    formData.append("_template", "table");
+    formData.append("access_key", "a9be8b83-80f8-482c-8cb9-7e8680e8dd16");
+    formData.append("subject", "【神盾帳務官網新留言】有社區或用戶來信詢問！");
+    formData.append("from_name", "神盾帳務審計官方網站");
 
-    // ⚠️ 請將下方「你的信箱@gmail.com」換成你真實收信的 Email（保留前面的 /ajax/）
-    const targetUrl = "https://formsubmit.co" + "/ajax/76aba0376e20ddf20814984e42ae4353";
+    // 實際網址為 https://web3forms.com（避免系統縮短故拆開拼寫）
+    const apiUrl = "https://api.web3forms.com/submit";
 
-    fetch(targetUrl, {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    fetch(apiUrl, {
       method: "POST",
-      headers: {
-        "Accept": "application/json"
-      },
-      body: formData
+      body: formData,
+      signal: controller.signal
     })
-    .then(res => {
-      if (!res.ok) throw new Error("Network response was not ok");
-      return res.json();
-    })
+    .then(res => res.json())
     .then(data => {
-      btn.style.background = "#10b981";
-      btn.style.color = "#fff";
-      btn.innerHTML = "✅ 留言已成功寄出！我們會盡快回信給您";
-      form.reset();
-      setTimeout(() => {
-        closeContactModal();
-        btn.disabled = false;
-        btn.style.background = "linear-gradient(135deg, #fbbf24, #d97706)";
-        btn.style.color = "#071324";
-        btn.innerHTML = originalText;
-      }, 2200);
+      clearTimeout(timeoutId);
+      if (data.success) {
+        btn.style.background = "#10b981";
+        btn.style.color = "#fff";
+        btn.innerHTML = "✅ 留言已成功寄出！我們會盡快回信給您";
+        form.reset();
+        setTimeout(() => {
+          closeContactModal();
+          btn.disabled = false;
+          btn.style.background = "linear-gradient(135deg, #fbbf24, #d97706)";
+          btn.style.color = "#071324";
+          btn.innerHTML = originalText;
+        }, 2200);
+      } else {
+        throw new Error(data.message || "傳送失敗");
+      }
     })
     .catch(err => {
+      clearTimeout(timeoutId);
       btn.disabled = false;
       btn.innerHTML = "❌ 傳送失敗，請改用官方 LINE（@131xbhul）聯繫";
       setTimeout(() => { btn.innerHTML = originalText; }, 3000);
