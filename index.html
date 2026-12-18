@@ -1009,9 +1009,9 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
     <p style="color: #94a3b8; font-size: 0.86rem; margin-bottom: 18px; text-align: center;">免開 LINE 或郵件軟體，填寫後系統將直接通知我們並盡快回信</p>
 
     <form id="ajaxContactForm" onsubmit="submitContactForm(event)" style="display: flex; flex-direction: column; gap: 12px;">
-      <input type="text" name="社區或稱呼" placeholder="社區名稱 / 您的稱呼（選填）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
-      <input type="email" name="回覆信箱" required onblur="this.value=this.value.trim()" placeholder="您的 Email 信箱（必填，方便回信給您）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
-      <textarea name="留言內容" rows="4" required placeholder="請輸入您的問題、欲申請的授權方案，或貼上設備辨識碼..." style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem; resize: vertical; font-family: inherit;"></textarea>
+      <input type="text" name="Name_or_Community" placeholder="社區名稱 / 您的稱呼（選填）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
+      <input type="email" name="email" required onblur="this.value=this.value.trim()" placeholder="您的 Email 信箱（必填，方便回信給您）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
+      <textarea name="Message" rows="4" required placeholder="請輸入您的問題、欲申請的授權方案，或貼上設備辨識碼..." style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem; resize: vertical; font-family: inherit;"></textarea>
 
       <button type="submit" id="contactSubmitBtn" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #071324; font-weight: 900; font-size: 1rem; padding: 12px; border: none; border-radius: 10px; cursor: pointer; margin-top: 4px;">
         📨 立即送出留言
