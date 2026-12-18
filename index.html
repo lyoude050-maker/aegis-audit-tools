@@ -510,22 +510,30 @@
     .modal-close-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
 
     /* 手機轉橫向（螢幕高度較矮）專屬優化 */
-    @media (max-height: 500px) {
-      .floating-mail-btn {
-        right: 14px;
-        bottom: 66px;
-        padding: 7px 12px;
-        font-size: 0.8rem;
-      }
-      .contact-modal-box {
-        max-height: 85dvh;
-        overflow-y: auto;
-        padding: 16px 20px;
-      }
-      .contact-modal-box textarea {
-        max-height: 75px;
-      }
-    }
+@media (max-height: 500px) {
+  .floating-mail-btn {
+    right: 14px;
+    bottom: 66px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+  .floating-mail-btn.toc-pushed {
+    transform: translateY(-195px) !important;
+  }
+  .floating-toc-menu a,
+  .floating-toc-menu button {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+  .contact-modal-box {
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+  .contact-modal-box textarea {
+    max-height: 75px;
+  }
+}
 
     /* 右下角折疊式導覽目錄（取代原本的回到最上方按鈕） */
     .floating-toc-wrap {
@@ -1132,6 +1140,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
 <script>
   function openContactModal() {
+    toggleTocMenu(false);
     document.getElementById("contactModal").classList.add("show");
   }
   function closeContactModal() {
