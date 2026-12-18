@@ -471,6 +471,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overscroll-behavior: contain;
     }
     .contact-modal-overlay.show {
       display: flex;
@@ -719,6 +720,7 @@
         title="神盾帳務審計工具操作示範"
         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
     </div>
@@ -907,7 +909,7 @@
   </div>
 </section>
 
-<footer style="background-color: #071324; padding: 36px 20px; border-top: 1px solid rgba(56, 189, 248, 0.15);">
+<footer style="background-color: #071324; padding: 36px 20px 96px; border-top: 1px solid rgba(56, 189, 248, 0.15);">
   <div class="container" style="max-width: 900px; margin: 0 auto; text-align: center;">
     <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.8; margin-bottom: 16px;">
       神盾帳務審計官方網站｜專為台灣社區管委會、物業管理公司、社區總幹事與財務秘書打造的 Excel 社區財務對帳輔助工具。提供免費「神盾智慧整帳工具 v0.1.0」（支援淡水一信帳戶明細轉換、虛擬帳號自動抓住戶代號）與「神盾帳務審計工具 v1.0.0」（管理費金額智能與隨輸即時核對、漏繳少繳警示、一鍵產出社區催繳單）。<br>
@@ -1008,7 +1010,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
     <form id="ajaxContactForm" onsubmit="submitContactForm(event)" style="display: flex; flex-direction: column; gap: 12px;">
       <input type="text" name="社區或稱呼" placeholder="社區名稱 / 您的稱呼（選填）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
-      <input type="email" name="回覆信箱" required placeholder="您的 Email 信箱（必填，方便回信給您）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
+      <input type="email" name="回覆信箱" required onblur="this.value=this.value.trim()" placeholder="您的 Email 信箱（必填，方便回信給您）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
       <textarea name="留言內容" rows="4" required placeholder="請輸入您的問題、欲申請的授權方案，或貼上設備辨識碼..." style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem; resize: vertical; font-family: inherit;"></textarea>
 
       <button type="submit" id="contactSubmitBtn" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #071324; font-weight: 900; font-size: 1rem; padding: 12px; border: none; border-radius: 10px; cursor: pointer; margin-top: 4px;">
@@ -1043,9 +1045,15 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 
     fetch(targetUrl, {
       method: "POST",
+      headers: {
+        "Accept": "application/json"
+      },
       body: formData
     })
-    .then(res => res.json())
+    .then(res => {
+      if (!res.ok) throw new Error("Network response was not ok");
+      return res.json();
+    })
     .then(data => {
       btn.style.background = "#10b981";
       btn.style.color = "#fff";
@@ -1065,6 +1073,10 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
       setTimeout(() => { btn.innerHTML = originalText; }, 3000);
     });
   }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeContactModal();
+  });
 </script>
 
 </body>
