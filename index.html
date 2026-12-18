@@ -691,9 +691,9 @@
         「神盾智慧整帳工具」免費提供使用，可隨時整理銀行對帳單；若需啟用「神盾帳務審計工具」即時核對管理費金額與催繳功能，下載開啟後回傳設備碼至官方 LINE（@131xbhul）即可完成授權開通！
       </p>
       <div class="dl-btns">
-        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Full_Pack.zip" class="btn-dl-full">📥 下載整套合輯（審計＋整帳）</a>
-        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Smart_Sort.zip" class="btn-dl-single">🆓 單獨下載｜神盾智慧整帳工具</a>
-        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">💬 聯絡官方 LINE 授權開通</a>
+        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Full_Pack.zip" class="btn-dl-full">下載整套合輯（審計＋整帳）</a>
+        <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Smart_Sort.zip" class="btn-dl-single">單獨下載｜神盾智慧整帳工具</a>
+        <a href="https://line.me/R/ti/p/@131xbhul" target="_blank" rel="noopener noreferrer" class="btn-dl-line">聯絡官方 LINE 授權開通</a>
       </div>
       <div class="dl-version-bar">
         <span class="dl-version-label">最新版本：</span>
@@ -725,7 +725,7 @@
       <!-- 👇 一鍵分享官網按鈕 👇 -->
       <div style="margin-top: 14px;">
         <button type="button" onclick="shareWebsite(this)" style="background: #0f172a; color: #fbbf24; border: 1px solid #fbbf24; padding: 8px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
-          📤 分享此工具網頁給其他社區／財務人員
+          分享此工具網頁給其他社區／財務人員
         </button>
       </div>
     </div>
@@ -1100,7 +1100,7 @@
   function copyLineId(el) {
     navigator.clipboard.writeText("@131xbhul").then(function() {
       const originalHtml = el.innerHTML;
-      el.innerHTML = "✅ 已複製 LINE ID：@131xbhul（快去 LINE 貼上搜尋吧！）";
+      el.innerHTML = "已複製 LINE ID：@131xbhul（快去 LINE 貼上搜尋吧！）";
       setTimeout(function() {
         el.innerHTML = originalHtml;
       }, 2500);
@@ -1126,7 +1126,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
       const copyContent = shareText + "\n" + shareUrl;
       navigator.clipboard.writeText(copyContent).then(function() {
         const originalHtml = btn.innerHTML;
-        btn.innerHTML = "✅ 已複製推薦文案與網址，快去 LINE 貼上分享吧！";
+        btn.innerHTML = "已複製推薦文案與網址，快去 LINE 貼上分享吧！";
         setTimeout(function() {
           btn.innerHTML = originalHtml;
         }, 2800);
@@ -1146,7 +1146,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 <div id="contactModal" class="contact-modal-overlay" onclick="if(event.target===this) closeContactModal()">
   <div class="contact-modal-box">
     <button type="button" class="modal-close-btn" onclick="closeContactModal()" title="關閉視窗">✕</button>
-    <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 6px; text-align: center;">✉️ 站內留言至客服信箱</h3>
+    <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 6px; text-align: center;">留言至客服信箱</h3>
     <p style="color: #94a3b8; font-size: 0.86rem; margin-bottom: 18px; text-align: center;">免開 LINE 或郵件軟體，填寫後系統將直接通知我們並盡快回信</p>
 
     <form id="ajaxContactForm" onsubmit="submitContactForm(event)" style="display: flex; flex-direction: column; gap: 12px;">
@@ -1183,7 +1183,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
     const form = e.target;
     const originalText = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = "⏳ 正在傳送中，請稍候...";
+    btn.innerHTML = "正在傳送中，請稍候...";
 
     const formData = new FormData(form);
     formData.append("access_key", "a9be8b83-80f8-482c-8cb9-7e8680e8dd16");
@@ -1207,7 +1207,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
       if (data.success) {
         btn.style.background = "#10b981";
         btn.style.color = "#fff";
-        btn.innerHTML = "✅ 留言已成功寄出！我們會盡快回信給您";
+        btn.innerHTML = "留言已成功寄出！我們會盡快回信給您";
         form.reset();
         setTimeout(() => {
           closeContactModal();
@@ -1223,7 +1223,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
     .catch(err => {
       clearTimeout(timeoutId);
       btn.disabled = false;
-      btn.innerHTML = "❌ 傳送失敗，請改用官方 LINE（@131xbhul）聯繫";
+      btn.innerHTML = "傳送失敗，請改用官方 LINE（@131xbhul）聯繫";
       setTimeout(() => { btn.innerHTML = originalText; }, 3000);
     });
   }
