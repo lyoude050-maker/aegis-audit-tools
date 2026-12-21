@@ -689,7 +689,7 @@
 
       <h2>神盾智慧整帳工具（免費提供使用）＋ 神盾帳務審計工具（支援授權開通）</h2>
       <p>
-        「神盾智慧整帳工具」免費提供使用，可隨時整理銀行對帳單；若需啟用「神盾帳務審計工具」即時核對管理費金額與催繳功能，下載開啟後回傳設備碼至官方 LINE（@131xbhul）即可完成授權開通！
+        「神盾智慧整帳工具」免費提供使用，可隨時整理銀行對帳單；若需啟用「神盾帳務審計工具」即時核對管理費金額與催繳功能，下載開啟後回傳設備識別碼至官方 LINE（@131xbhul）即可完成授權開通！
       </p>
       <div class="dl-btns">
         <a href="https://github.com/lyoude050-maker/aegis-audit-tools/releases/download/v1.0/Aegis_Full_Pack.zip" class="btn-dl-full">下載神盾帳務審計工具</a>
@@ -883,9 +883,9 @@
       </div>
         <div style="margin: 22px auto 12px; padding: 16px 24px; max-width: 660px; background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 12px; color: #e2e8f0; font-size: 0.92rem; line-height: 1.85; text-align: left;">
         <div style="color: #fbbf24; font-weight: 800; margin-bottom: 6px; font-size: 0.96rem;">授權開通流程</div>
-        <div>1. 下載開啟軟體取得「設備辨識碼」</div>
+        <div>1. 下載開啟軟體取得「設備識別碼」</div>
         <div>2. 聯繫官方 LINE 或寫信提供辨識碼（我們將回覆匯款帳號）</div>
-        <div>3. 匯款確認後發送專屬授權碼（通常於當日內完成開通）</div>
+        <div>3. 匯款確認後發送開通金鑰（通常於當日內完成開通）</div>
       </div>
     
       <div style="text-align: center; margin-top: 28px;">
@@ -918,7 +918,7 @@
                 <span class="log-badge-stable">正式發布</span>
               </div>
               <div class="log-right">
-                <span class="log-date">2026-12-15</span>
+                <span class="log-date">2026-12-21</span>
                 <span class="log-arrow">▼</span>
               </div>
             </summary>
@@ -948,7 +948,7 @@
                 <span class="log-badge-preview">模板擴充中</span>
               </div>
               <div class="log-right">
-                <span class="log-date">2026-12-15</span>
+                <span class="log-date">2026-12-21</span>
                 <span class="log-arrow">▼</span>
               </div>
             </summary>
@@ -1000,7 +1000,7 @@
           <span class="faq-arrow">▼</span>
         </summary>
         <div class="faq-answer">
-          下載開啟工具後，點擊工作表上的授權驗證按鈕並將畫面顯示的「設備辨識碼」截圖傳送至官方 LINE（@131xbhul），即可為您核發專屬授權碼。若日後社區更換管理室電腦或重灌系統，只要聯繫官方 LINE 協助重新綁定新設備即可繼續使用。
+          下載開啟工具後，點擊工作表上的授權驗證按鈕並將畫面顯示的「設備識別碼」截圖傳送至官方 LINE（@131xbhul），即可為您核發開通金鑰。若日後社區更換管理室電腦或重灌系統，只要聯繫官方 LINE 協助重新綁定新設備即可繼續使用。
         </div>
       </details>
 
@@ -1021,7 +1021,7 @@
   <div class="container">
     <div class="cta-box">
       <h2>準備好讓每月社區管理費對帳更輕鬆了嗎？</h2>
-      <p>下載開啟「神盾帳務審計工具」後，點擊授權驗證按鈕並將「設備辨識碼」截圖回傳官方 LINE 即可完成授權開通</p>
+      <p>下載開啟「神盾帳務審計工具」後，點擊授權驗證按鈕並將「設備識別碼」截圖回傳官方 LINE 即可完成授權開通</p>
       <div class="line-id" onclick="copyLineId(this)" title="點擊一鍵複製 LINE ID" style="cursor: pointer; transition: transform 0.15s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
         官方客服 LINE ID：@131xbhul <span style="font-size: 0.85rem; opacity: 0.9;">📋 點擊複製</span>
       </div>
@@ -1161,7 +1161,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
       </select>
 
       <input type="email" name="email" required onblur="this.value=this.value.trim()" placeholder="您的 Email 信箱（必填，方便回信給您）" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem;">
-      <textarea name="Message" rows="4" required placeholder="請輸入您的問題、欲申請的授權方案，或貼上設備辨識碼..." style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem; resize: vertical; font-family: inherit;"></textarea>
+      <textarea name="Message" rows="4" required placeholder="請輸入您的問題、欲申請的授權方案，或貼上設備識別碼..." style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(7,19,36,0.9); color: #fff; font-size: 0.94rem; resize: vertical; font-family: inherit;"></textarea>
 
       <button type="submit" id="contactSubmitBtn" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #071324; font-weight: 900; font-size: 1rem; padding: 12px; border: none; border-radius: 10px; cursor: pointer; margin-top: 4px;">
         📨 立即送出留言
